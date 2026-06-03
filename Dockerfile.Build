@@ -1,0 +1,24 @@
+FROM ubuntu:latest
+
+# Install necessary packages
+RUN apt-get update && apt-get install -y nodejs npm
+
+# Copy your project files into the container
+WORKDIR /hello-world-contract
+
+# Clear the contents of the working directory
+RUN rm -rf ./*
+
+# Copy package.json and package-lock.json
+COPY package*.json /hello-world-contract/
+
+# Install dependencies
+RUN npm install
+
+# Copy source
+COPY src /hello-world-contract/src/
+COPY hp.cfg.override /hello-world-contract/
+COPY .env /hello-world-contract/
+
+# Build your project using the npm script
+RUN npm run buildLinux
